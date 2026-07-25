@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>88K Level 2 NCO MTE - Exam 1 (Easy)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --success: #16a34a;
+            --success-light: #f0fdf4;
+            --error: #dc2626;
+            --error-light: #fef2f2;
+            --text: #1f2937;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        header p {
+            margin: 6px 0 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .quiz-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .question-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .topic-tag {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: bold;
+            color: var(--primary);
+            background-color: var(--primary-light);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 14px 0;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 15px;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .option-item input {
+            margin-top: 4px;
+            margin-right: 12px;
+            transform: scale(1.1);
+        }
+
+        .option-item.correct {
+            border-color: var(--success);
+            background-color: var(--success-light);
+        }
+
+        .option-item.incorrect {
+            border-color: var(--error);
+            background-color: var(--error-light);
+        }
+
+        .feedback-box {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.correct {
+            background-color: var(--success-light);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+
+        .feedback-box.incorrect {
+            background-color: var(--error-light);
+            color: var(--error);
+            border-left: 4px solid var(--error);
+        }
+
+        button.submit-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        button.submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        #results-card {
+            display: none;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        #results-card h2 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        .score-display {
+            font-size: 42px;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>88K Level 2 NCO MTE Practice Exam</h1>
+        <p>Phase 1 Written Evaluation Simulator (70-Question Full Bank)</p>
+        <div class="quiz-info">
+            <span class="badge">Difficulty: Easy (Exam 1)</span>
+            <span class="badge">Total Questions: 70</span>
+            <span class="badge">Passing ROR: 100% Mandatory</span>
+        </div>
+    </header>
+
+    <form id="quiz-form">
+        <div id="questions-container"></div>
+        <button type="submit" class="submit-btn">Submit Exam for Grading</button>
+    </form>
+
+    <div id="results-card">
+        <h2>Exam Grading Complete</h2>
+        <div class="score-display" id="final-score">0%</div>
+        <p id="score-critique" style="font-size: 16px; font-weight: 500; text-align: left; background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid var(--primary);"></p>
+        <button onclick="window.location.reload();" class="submit-btn" style="background-color: #4b5563; margin-top: 15px;">Restart Exam</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        // RULES OF THE ROAD (Questions 1-21)
+        {
+            topic: "Rules of the Road",
+            question: "What color is the masthead light required for a power-driven vessel underway?",
+            options: [
+                { text: "Red", isCorrect: false, reason: "Red is used strictly for port sidelights." },
+                { text: "White", isCorrect: true, reason: "Correct! A masthead light must be a secure white light shining forward." },
+                { text: "Green", isCorrect: false, reason: "Green is used strictly for starboard sidelights." },
+                { text: "Yellow", isCorrect: false, reason: "Yellow is used for towing lights or special warning flashing lights." }
+            ]
+        },
+        {
+            topic: "Rules of the Road",
+            question: "What are the correct structural assignments for vessel sidelights?",
+            options: [
+                { text: "White and Yellow", isCorrect: false, reason: "These colors are reserved for running/towing markers." },
+                { text: "Red on the port side and Green on the starboard side", isCorrect: true, reason: "Correct! Red tracks port; green tracks starboard." },
+                { text: "Green on the port side and Red on the starboard side", isCorrect: false, reason: "This is completely reversed." },
+                { text: "Blue and Amber", isCorrect: false, reason: "Blue light arrays are designated for law enforcement/government hulls." }
+            ]
+        },
+        {
+            topic: "Rules of the Road",
+            question: "What is the sound signal for a power-driven vessel making way in restricted visibility?",
+            options: [
+                { text: "One prolonged blast at intervals of not more than 2 minutes", isCorrect: true, reason: "Correct! The standard indicator for a power-driven vessel making way." },
+                { text: "Two prolonged blasts at intervals of not more than 2 minutes", isCorrect: false, reason: "Two prolonged blasts indicate a vessel that is underway but completely stopped." },
+                { text: "One short blast every 60 seconds", isCorrect: false, reason: "Short blasts denote intentional direction maneuvers." },
+                { text: "One prolonged and two short blasts", isCorrect: false, reason: "This sequence is for restricted maneuverability/NUC." }
+            ]
+        },
+        {
+            topic: "Rules of the Road",
+            question: "In restricted visibility, a power-driven vessel underway but stopped and making no way shall sound:",
+            options: [
+                { text: "One prolonged blast at intervals of not more than 2 minutes", isCorrect: false, reason: "This is for a vessel moving/making way." },
+                { text: "Two prolonged blasts at intervals of not more than 2 minutes", isCorrect: true, reason: "Correct! This signals underway but dead in the water." },
+                { text: "Three short blasts sequentially", isCorrect: false, reason: "This indicates astern propulsion is operating." },
+                { text: "Rapid ringing of a bell for 10 seconds", isCorrect: false, reason: "Bells are restricted to anchored positions." }
+            ]
+        },
+        {
+            topic: "Rules of the Road",
+            question: "Which day shape must be displayed by a vessel Not Under Command (NUC)?",
+            options: [
+                { text: "One black ball", isCorrect: false, reason: "This indicates a standard anchored layout." },
+                { text: "Two black balls in a vertical line", isCorrect: true, reason: "Correct! Two vertical black balls universally mean NUC." },
+                { text: "A black diamond configuration", isCorrect: false, reason: "Diamonds signify towing spans exceeding 200m." },
