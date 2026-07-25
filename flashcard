@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>88K Level 2 NCO MTE - 50 Right-of-Way Flashcards</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --text: #1f2937;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --accent: #b45309;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.5;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        header h1 {
+            font-size: 20px;
+            margin: 0;
+            color: var(--primary);
+        }
+
+        header p {
+            font-size: 13px;
+            margin: 4px 0 0 0;
+            color: #4b5563;
+        }
+
+        /* Flashcard Core Layout */
+        .card-wrapper {
+            perspective: 1000px;
+            width: 100%;
+            height: 280px;
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card-wrapper.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            padding: 24px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .card-front {
+            background-color: var(--card-bg);
+            border: 3px solid var(--primary);
+        }
+
+        .card-back {
+            background-color: var(--primary-light);
+            border: 3px dashed var(--primary);
+            transform: rotateY(180deg);
+        }
+
+        .meta-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            position: absolute;
+            top: 16px;
+        }
+
+        .card-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .instruction {
+            font-size: 12px;
+            color: #6b7280;
+            position: absolute;
+            bottom: 16px;
+        }
+
+        /* Nav Controls */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            flex: 1;
+            transition: opacity 0.2s;
+        }
+
+        .btn:active {
+            opacity: 0.8;
+        }
+
+        .counter {
+            font-size: 14px;
+            font-weight: bold;
+            color: #4b5563;
+            min-width: 80px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Rule 18 Hierarchy Flashcards</h1>
+        <p>50 high-priority right-of-way scenarios for 88K Level 2 NCO MTE</p>
+    </header>
+
+    <div class="card-wrapper" id="card-wrapper" onclick="flipCard()">
+        <div class="card-inner">
+            <div class="card-front">
+                <span class="meta-tag" id="tag-front">Rule 18 Hierarchy</span>
+                <p class="card-text" id="text-front">Loading Front...</p>
+                <span class="instruction">Tap card to reveal answer</span>
+            </div>
+            <div class="card-back">
+                <span class="meta-tag" id="tag-back">Operational Rationale</span>
+                <p class="card-text" id="text-back">Loading Back...</p>
+                <span class="instruction">Tap card to return to question</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="prevCard(event)">◀ Previous</button>
+        <span class="counter" id="counter">1 / 50</span>
+        <button class="btn" onclick="nextCard(event)">Next ▶</button>
+    </div>
+</div>
+
+<script>
+    const deck = [
+        { q: "Between a vessel Not Under Command (NUC) and a vessel Restricted in Her Ability to Maneuver (RAM), who has right-of-way?", a: "The NUC vessel holds privilege. Under Rule 18 pecking order, NUC is at the absolute top of the operational hierarchy." },
+        { q: "Does a RAM vessel have right-of-way over an overtaking vessel?", a: "No. The Overtaking Rule (Rule 13) overrides Rule 18. ANY vessel overtaking another must keep clear of the vessel being overtaken." },
+        { q: "Between a Power-Driven Vessel (PDV) and a sailing vessel, who is the stand-on vessel?", a: "The sailing vessel is stand-on. The PDV must keep clear." },
+        { q: "Between a vessel engaged in fishing and a sailing vessel, who must give way?", a: "The sailing vessel must give way. Vessels actively engaged in commercial fishing or trawling are higher in hierarchy than sailing craft." },
+        { q: "Does a vessel Constrained by Her Draft (CBD) have right-of-way over an NUC vessel?", a: "No. CBD is below NUC. NUC stands on over all other options in standard channel environments." },
+        { q: "Between a RAM vessel and a vessel engaged in commercial fishing, who must keep clear?", a: "The fishing vessel must keep clear. RAM holds higher privilege than a fishing vessel." },
+        { q: "Under International Rules, where does a Constrained by Draft (CBD) vessel sit relative to a standard sailing vessel?", a: "CBD is higher. A sailing vessel must, if the circumstances of the case admit, avoid impeding the safe passage of a vessel constrained by her draft." },
+        { q: "Does a vessel engaged in fishing have privilege over an NUC vessel?", a: "No. An NUC vessel cannot maneuver due to an exceptional circumstance (machinery failure, loss of steering); it stands on over fishing." },
+        { q: "In a crossing situation between two standard Power-Driven Vessels, which one is stand-on?", a: "The vessel that has the other on its own port side stands on. The vessel with a boat on its starboard side must give way." },
+        { q: "When a sailing vessel is overtaking a Power-Driven Vessel, who must give way?", a: "The sailing vessel must give way. Because it is overtaking, Rule 13 completely nullifies its standard Rule 18 sailing privilege." },
+        { q: "Does a standard Power-Driven Vessel have right-of-way over a seaplane on the water?", a: "Yes. Seaplanes must, in general, keep well clear of all vessels and avoid impeding their navigation." },
+        { q: "Between a vessel restricted in her ability to maneuver (RAM) and a normal power-driven vessel, who is stand-on?", a: "The RAM vessel stands on. The normal power-driven vessel must give way." },
+        { q: "If your LCU is operating as a normal power-driven vessel and meets a vessel towing where the tow significantly restricts maneuverability (RAM), what is your duty?", a: "Your LCU must give way. The RAM towing vessel is higher in the hierarchy." },
+        { q: "Does a vessel engaged in fishing have right-of-way over a normal power-driven vessel?", a: "Yes. Vessels engaged in fishing or trawling have privilege over normal power-driven vessels." },
+        { q: "Does a vessel engaged in trolling (moving lines through water) gain commercial fishing privilege under Rule 18?", a: "No. Rule 18 fishing privileges do not apply to vessels fishing with trolling lines that do not restrict maneuverability." },
+        { q: "Who is at the absolute bottom of the standard Rule 18 hierarchy on the water?", a: "A seaplane or WIG (Wing-In-Ground) craft." },
+        { q: "If an LCU breaks down completely at sea due to main engine failure, what hierarchy status does it claim?", a: "Not Under Command (NUC). It assumes the highest level of hierarchy protection." },
+        { q: "Does an anchored vessel fit into the active moving pecking order under Rule 18?", a: "No. An anchored vessel is stationary. Moving vessels must maneuver completely clear of any vessel securely at anchor." },
+        { q: "Between a sailing vessel and a seaplane, who must keep clear?", a: "The seaplane must keep well clear of the sailing vessel." },
+        { q: "Under Inland rules, does a Constrained by Draft (CBD) classification exist in the legal pecking order?", a: "No. CBD is strictly an International Rules hierarchy asset. It does not exist under US Inland Rules." },
+        { q: "If a sailing vessel is using its auxiliary diesel engine for propulsion while sails are up, what is its status?", a: "It is legally considered a Power-Driven Vessel (PDV) and loses all sailing privileges." },
+        { q: "What day shape tells you a vessel is at the top of the hierarchy as Not Under Command?", a: "Two black balls in a vertical line." },
+        { q: "What day shape flags a vessel as Restricted in Ability to Maneuver (RAM)?", a: "Ball-Diamond-Ball in a vertical line." },
