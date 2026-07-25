@@ -1,3 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>88K Level 2 NCO MTE - Exam Simulator</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --success: #16a34a;
+            --success-light: #f0fdf4;
+            --error: #dc2626;
+            --error-light: #fef2f2;
+            --text: #1f2937;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.5;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 12px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .progress-bar-container {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            height: 8px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: #3b82f6;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 16px;
+        }
+
+        .topic-tag {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: var(--primary);
+            background-color: var(--primary-light);
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 0 0 16px 0;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .option-item input {
+            margin-right: 12px;
+            transform: scale(1.1);
+        }
+
+        .option-item.correct {
+            border-color: var(--success);
+            background-color: var(--success-light);
+        }
+
+        .option-item.incorrect {
+            border-color: var(--error);
+            background-color: var(--error-light);
+        }
+
+        .hint-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 0;
+            margin-top: 14px;
+            text-decoration: underline;
+        }
+
+        .hint-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background-color: #fef08a;
+            color: #854d0e;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .rationale-box {
+            display: none;
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            border-left: 4px solid;
+        }
+
+        .rationale-box.correct {
+            background-color: var(--success-light);
+            color: #166534;
+            border-left-color: var(--success);
+        }
+
+        .rationale-box.incorrect {
+            background-color: var(--error-light);
+            color: #991b1b;
+            border-left-color: var(--error);
+        }
+
+        .action-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+
+        #results-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .score-big {
+            font-size: 48px;
+            font-weight: 800;
+            margin: 16px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 id="exam-title">88K Level 2 NCO MTE Simulator</h1>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+        <div class="stats">
+            <span id="question-number">Question 1 of 70</span>
+            <span id="score-tracking">Score: 0%</span>
+        </div>
+    </header>
+
+    <div id="quiz-screen" class="card">
+        <div class="topic-tag" id="topic-tag">Topic</div>
+        <div class="question-text" id="question-text">Loading question text...</div>
+        
+        <div class="options-list" id="options-container"></div>
+        
+        <button class="hint-btn" id="hint-btn" onclick="toggleHint()">💡 Need a Hint?</button>
+        <div class="hint-box" id="hint-box"></div>
+        
+        <div class="rationale-box" id="rationale-box"></div>
+        
+        <button class="action-btn" id="action-btn" onclick="handleAction()">Submit Answer</button>
+    </div>
+
+    <div id="results-screen" class="card">
+        <h2>Evaluation Results</h2>
+        <div class="score-big" id="final-score">0%</div>
+        <p id="final-critique"></p>
+        <button class="action-btn" onclick="window.location.reload();">Restart Simulator</button>
+    </div>
+</div>
 <script>
 const questions = [
     {
@@ -616,3 +849,4 @@ function showResults() {
 // Initialize Quiz
 loadQuestion();
 </script>
+
